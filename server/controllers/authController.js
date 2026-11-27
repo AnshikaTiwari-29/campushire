@@ -121,6 +121,13 @@ const studentRegister = async (req, res) => {
 
     const normalizedRoll = rollNumber.trim().toUpperCase();
 
+    if (!process.env.JWT_SECRET) {
+      console.error("[CONFIG ERROR] JWT_SECRET is not configured in environment.");
+      return res.status(500).json({
+        message: "Server authentication configuration error (JWT_SECRET missing).",
+      });
+    }
+
     const [existingEmail, existingRoll] = await Promise.all([
       User.findOne({ email: normalizedEmail }),
       User.findOne({ rollNumber: normalizedRoll }),
@@ -170,8 +177,13 @@ const studentRegister = async (req, res) => {
   } catch (error) {
     console.error("Student registration error:", error.message);
     if (error.code === 11000) {
+      const dupField = error.keyPattern?.rollNumber
+        ? "University Roll Number"
+        : error.keyPattern?.email
+          ? "university email"
+          : "Email or University Roll Number";
       return res.status(409).json({
-        message: "Email or University Roll Number is already registered.",
+        message: `An account with this ${dupField} already exists.`,
       });
     }
     res.status(500).json({
@@ -249,6 +261,13 @@ const performPortalLogin = async (req, res, expectedRole) => {
           expectedRole === "admin"
             ? "Access denied. Administrator credentials required."
             : "This account is an Admin account. Please use the Admin Login portal.",
+      });
+    }
+
+    if (!process.env.JWT_SECRET) {
+      console.error("[CONFIG ERROR] JWT_SECRET is not configured in environment.");
+      return res.status(500).json({
+        message: "Server authentication configuration error (JWT_SECRET missing).",
       });
     }
 

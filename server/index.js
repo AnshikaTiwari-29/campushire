@@ -125,13 +125,25 @@ if (process.env.NODE_ENV === "production" && fs.existsSync(clientDistPath)) {
   });
 }
 
-// Structured JSON fallback error handler
+// Structured JSON fallback error handler (preserves CORS headers for allowed origins)
 app.use((err, req, res, _next) => {
+  const origin = req.headers.origin;
+  if (origin && isOriginAllowed(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", normalizeOrigin(origin));
+    res.setHeader("Access-Control-Allow-Credentials", "true");
+    res.setHeader("Vary", "Origin");
+  }
   console.error("Unhandled server error:", err.message);
   res.status(err.status || 500).json({
     message: err.message || "Internal server error.",
   });
 });
+
+if (!process.env.JWT_SECRET) {
+  console.error(
+    "[STARTUP WARNING] JWT_SECRET environment variable is NOT set! Login and registration will return 500 until JWT_SECRET is configured."
+  );
+}
 
 // MongoDB connection
 mongoose
