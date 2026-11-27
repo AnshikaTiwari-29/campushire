@@ -1,0 +1,30 @@
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #172631;
+  background: #E8EDF2;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+input {
+  font-family: inherit;
+}
