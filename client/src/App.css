@@ -5834,7 +5834,7 @@ body,
 }
 
 .ch-logo-lockup.sidebar .ch-logo-wordmark,
-.auth-info .ch-logo-wordmark {
+.admin-auth-info .ch-logo-wordmark {
   font-size: 17px;
   color: #f8fafc;
 }
@@ -5844,12 +5844,12 @@ body,
 }
 
 .ch-logo-lockup.sidebar .ch-logo-wordmark span,
-.auth-info .ch-logo-wordmark span {
+.admin-auth-info .ch-logo-wordmark span {
   color: #2dd4bf;
 }
 
 .ch-logo-lockup.sidebar .ch-logo-sub,
-.auth-info .ch-logo-sub {
+.admin-auth-info .ch-logo-sub {
   color: #94a3b8;
 }
 
