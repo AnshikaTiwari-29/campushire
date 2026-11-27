@@ -9,9 +9,8 @@ import {
   Mail,
   User,
 } from "lucide-react";
+import { apiRequest } from "../api/client";
 import CampusHireLogo from "./CampusHireLogo";
-
-const API_BASE = import.meta.env.VITE_API_URL || "";
 
 /**
  * Authentication page supporting both user login and new student registration.
@@ -63,32 +62,20 @@ function AuthPage({ mode = "login", onModeChange, onSuccess, onBack }) {
 
     try {
       const endpoint =
-        mode === "signup"
-          ? `${API_BASE}/api/auth/register`
-          : `${API_BASE}/api/auth/login`;
+        mode === "signup" ? "/api/auth/register" : "/api/auth/login";
       const payload =
         mode === "signup"
           ? { name: trimmedName, email: trimmedEmail, password }
           : { email: trimmedEmail, password };
 
-      const response = await fetch(endpoint, {
+      const data = await apiRequest(endpoint, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
+        body: payload,
       });
 
-      const data = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        setError(data.message || "Authentication failed. Please try again.");
-        return;
-      }
-
       onSuccess(data.user, data.token);
-    } catch {
-      setError("Unable to reach the server. Make sure the backend is running.");
+    } catch (err) {
+      setError(err.message || "Authentication failed. Please try again.");
     } finally {
       setSubmitting(false);
     }

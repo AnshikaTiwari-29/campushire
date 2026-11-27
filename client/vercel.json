@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://campushire-lb9t.onrender.com/api/:path*"
+    },
+    {
+      "source": "/((?!api/|logos/|favicon\\.svg|assets/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

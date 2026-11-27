@@ -12,23 +12,53 @@ const Resource = require("./models/Resource");
 const app = express();
 app.set("trust proxy", 1);
 
-const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
+const normalizeOrigin = (origin = "") => origin.trim().replace(/\/+$/, "");
+
+const configuredOrigins = (process.env.CLIENT_URL || "")
   .split(",")
-  .map((origin) => origin.trim())
+  .map(normalizeOrigin)
   .filter(Boolean);
 
-// Middleware
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-      return callback(new Error("Not allowed by CORS"));
-    },
-    credentials: true,
-  })
-);
+const defaultAllowedOrigins = [
+  "https://campushire-kleclmhnd-anshika-cd08.vercel.app",
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "http://localhost:5174",
+  "http://localhost:3000",
+];
+
+const allowedOrigins = new Set([
+  ...defaultAllowedOrigins.map(normalizeOrigin),
+  ...configuredOrigins,
+]);
+
+const isOriginAllowed = (origin) => {
+  if (!origin) return true;
+  const cleanOrigin = normalizeOrigin(origin);
+  if (allowedOrigins.has(cleanOrigin)) return true;
+  // Allow CampusHire Vercel preview/branch deployments without wildcard '*'
+  if (/^https:\/\/campushire[a-z0-9-]*\.vercel\.app$/i.test(cleanOrigin)) {
+    return true;
+  }
+  return false;
+};
+
+const corsOptions = {
+  origin: (origin, callback) => {
+    if (isOriginAllowed(origin)) {
+      return callback(null, true);
+    }
+    return callback(null, false);
+  },
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"],
+  optionsSuccessStatus: 204,
+};
+
+// CORS & preflight registered before all API routes
+app.use(cors(corsOptions));
+app.options("/{*splat}", cors(corsOptions));
 app.use(express.json({ limit: "5mb" }));
 
 // Routes
@@ -94,6 +124,14 @@ if (process.env.NODE_ENV === "production" && fs.existsSync(clientDistPath)) {
     res.send("CampusHire Backend is running successfully!");
   });
 }
+
+// Structured JSON fallback error handler
+app.use((err, req, res, _next) => {
+  console.error("Unhandled server error:", err.message);
+  res.status(err.status || 500).json({
+    message: err.message || "Internal server error.",
+  });
+});
 
 // MongoDB connection
 mongoose

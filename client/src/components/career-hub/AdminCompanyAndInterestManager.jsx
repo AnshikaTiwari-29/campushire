@@ -11,7 +11,7 @@ import {
   Trash2,
   Upload,
 } from "lucide-react";
-import { apiRequest } from "../../api/client";
+import { API_BASE, apiRequest, getStoredToken } from "../../api/client";
 import {
   INDUSTRIES,
   INTEREST_STATUSES,
@@ -267,9 +267,29 @@ function AdminCompanyAndInterestManager({ companies = [], onParentReload }) {
     }
   };
 
-  const handleExportCsv = () => {
-    const baseUrl = import.meta.env.VITE_API_URL || "";
-    window.open(`${baseUrl}/api/admin/interests/export`, "_blank", "noopener");
+  const handleExportCsv = async () => {
+    setError("");
+    try {
+      const token = getStoredToken();
+      const res = await fetch(`${API_BASE}/api/admin/interests/export`, {
+        credentials: "include",
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
+      if (!res.ok) {
+        throw new Error("Could not export registrations CSV.");
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `campushire-interests-${Date.now()}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setError(err.message || "Could not export registrations CSV.");
+    }
   };
 
   const filteredCompanies = companies.filter((c) => {

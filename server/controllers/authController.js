@@ -6,12 +6,16 @@ const { formatUser } = require("../utils/formatUser");
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const getCookieOptions = (rememberMe = false) => {
-  const isProd = process.env.NODE_ENV === "production";
+const getCookieOptions = (req, rememberMe = false) => {
+  const isSecureContext =
+    process.env.NODE_ENV === "production" ||
+    Boolean(req?.secure) ||
+    req?.headers?.["x-forwarded-proto"] === "https";
+
   return {
     httpOnly: true,
-    secure: isProd,
-    sameSite: isProd ? "none" : "lax",
+    secure: isSecureContext,
+    sameSite: isSecureContext ? "none" : "lax",
     maxAge: rememberMe ? 7 * 24 * 60 * 60 * 1000 : 24 * 60 * 60 * 1000,
     path: "/",
   };
@@ -28,9 +32,10 @@ const generateToken = (user, rememberMe = false) => {
   );
 };
 
-const setAuthCookie = (res, user, rememberMe = false) => {
+const setAuthCookie = (req, res, user, rememberMe = false) => {
   const token = generateToken(user, rememberMe);
-  res.cookie(COOKIE_NAME, token, getCookieOptions(rememberMe));
+  res.cookie(COOKIE_NAME, token, getCookieOptions(req, rememberMe));
+  return token;
 };
 
 const recordAuthLog = async (
@@ -155,10 +160,11 @@ const studentRegister = async (req, res) => {
       status: "success",
     });
 
-    setAuthCookie(res, user, false);
+    const token = setAuthCookie(req, res, user, false);
 
     res.status(201).json({
       message: "Student registration successful!",
+      token,
       user: formatUser(user),
     });
   } catch (error) {
@@ -257,10 +263,11 @@ const performPortalLogin = async (req, res, expectedRole) => {
       status: "success",
     });
 
-    setAuthCookie(res, user, Boolean(rememberMe));
+    const token = setAuthCookie(req, res, user, Boolean(rememberMe));
 
     res.status(200).json({
       message: "Login successful!",
+      token,
       user: formatUser(user),
     });
   } catch (error) {
@@ -287,13 +294,8 @@ const getMe = (req, res) => {
  * POST /api/auth/logout
  */
 const logout = (req, res) => {
-  const isProd = process.env.NODE_ENV === "production";
-  res.clearCookie(COOKIE_NAME, {
-    httpOnly: true,
-    secure: isProd,
-    sameSite: isProd ? "none" : "lax",
-    path: "/",
-  });
+  const { maxAge: _unused, ...clearOpts } = getCookieOptions(req, false);
+  res.clearCookie(COOKIE_NAME, clearOpts);
   res.status(200).json({
     message: "Logged out successfully.",
   });
