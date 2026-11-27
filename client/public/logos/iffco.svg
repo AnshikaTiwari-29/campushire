@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#15803d"/>
+  <path d="M32 14c7 8 10 15 6 22-4 5-10 5-12 0-4-7-1-14 6-22z" fill="#86efac"/>
+  <text x="32" y="53" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.8" fill="#ffffff">IFFCO</text>
+</svg>

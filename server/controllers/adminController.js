@@ -271,16 +271,35 @@ const createCompany = async (req, res) => {
       return res.status(400).json({ message: "Company name is required." });
     }
 
+    const cleanName = name.trim();
+    const safeInitials = cleanName
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w.charAt(0).toUpperCase())
+      .join("")
+      .replace(/[^A-Z0-9]/g, "") || "CO";
+    const accent =
+      typeof brandColor === "string" && /^#[0-9a-fA-F]{3,8}$/.test(brandColor.trim())
+        ? brandColor.trim()
+        : "#0d9488";
+    const defaultSvgUrl = `data:image/svg+xml;utf8,${encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${accent}"/><rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/><text x="32" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="21" fill="#ffffff">${safeInitials}</text></svg>`
+    )}`;
+
     const company = await Company.create({
-      name: name.trim(),
-      slug: toSlug(name.trim()),
+      name: cleanName,
+      slug: toSlug(cleanName),
       industry: industry?.trim() || "Other Industries",
       location: location?.trim() || "",
       headquarters: headquarters?.trim() || location?.trim() || "",
       website: website?.trim() || "",
       careersUrl: careersUrl?.trim() || website?.trim() || "",
-      logoUrl: typeof logoUrl === "string" ? logoUrl.trim() : "",
-      brandColor: typeof brandColor === "string" ? brandColor.trim() : "",
+      logoUrl:
+        typeof logoUrl === "string" && logoUrl.trim()
+          ? logoUrl.trim()
+          : defaultSvgUrl,
+      brandColor: typeof brandColor === "string" ? brandColor.trim() : accent,
       description: description?.trim() || "",
       packageRange: packageRange?.trim() || "",
       minCgpa: Number(minCgpa) || 0,

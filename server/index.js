@@ -51,7 +51,7 @@ app.get("/api/public/overview", async (req, res) => {
   try {
     const [jobs, companies, resources] = await Promise.all([
       Job.find({ isActive: true })
-        .populate("company", "name industry location isActive")
+        .populate("company", "name slug industry location logoUrl brandColor isActive")
         .sort({ createdAt: -1 })
         .limit(6)
         .lean(),

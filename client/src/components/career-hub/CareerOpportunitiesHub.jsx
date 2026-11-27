@@ -17,9 +17,9 @@ import { apiRequest } from "../../api/client";
 import {
   DEGREE_OPTIONS,
   INDUSTRIES,
-  getInitials,
   getStatusBadgeClass,
 } from "./careerConstants";
+import CompanyLogoBadge from "./CompanyLogoBadge";
 import CompanyProfileView from "./CompanyProfileView";
 import RegisterInterestModal from "./RegisterInterestModal";
 
@@ -337,19 +337,7 @@ function CareerOpportunitiesHub({ user, initialTab = "companies", onApplied }) {
                 return (
                   <article className="ch-company-card" key={company._id}>
                     <div className="ch-card-top">
-                      <div
-                        className="ch-company-logo"
-                        style={{ background: company.brandColor || "#0d9488" }}
-                      >
-                        {company.logoUrl ? (
-                          <img
-                            src={company.logoUrl}
-                            alt={`${company.name} logo`}
-                          />
-                        ) : (
-                          <span>{getInitials(company.name)}</span>
-                        )}
-                      </div>
+                      <CompanyLogoBadge company={company} />
                       <div className="ch-card-badges">
                         <span className="ch-industry-pill">{company.industry}</span>
                         {company.openOpportunitiesCount > 0 && (

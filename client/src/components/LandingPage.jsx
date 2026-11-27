@@ -23,6 +23,7 @@ import {
 import { apiRequest } from "../api/client";
 import ThemeToggle from "./ThemeToggle";
 import CampusHireLogo from "./CampusHireLogo";
+import CompanyLogoBadge from "./career-hub/CompanyLogoBadge";
 
 /**
  * Public CampusHire landing page with dual-portal login selector (Student / Admin).
@@ -449,9 +450,11 @@ function LandingPage({ user, onNavigate, onLogout, theme, onThemeChange }) {
               {filteredOpportunities.map((job) => (
                 <article className="job-card" key={job._id}>
                   <div className="job-top">
-                    <div className="company-logo">
-                      {(job.company?.name || job.title || "C")[0]}
-                    </div>
+                    <CompanyLogoBadge
+                      company={
+                        job.company || { name: job.title || "Company" }
+                      }
+                    />
                     <span className="job-type">{job.type}</span>
                   </div>
                   <h3>{job.title}</h3>
@@ -499,7 +502,7 @@ function LandingPage({ user, onNavigate, onLogout, theme, onThemeChange }) {
               {overview.companies.map((company) => (
                 <div className="company-card" key={company._id}>
                   <div className="company-card-head">
-                    <div className="company-logo">{company.name[0]}</div>
+                    <CompanyLogoBadge company={company} />
                     <div>
                       <h3>{company.name}</h3>
                       <span>{company.industry || "Technology"}</span>

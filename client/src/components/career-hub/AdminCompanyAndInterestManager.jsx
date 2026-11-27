@@ -15,9 +15,9 @@ import { apiRequest } from "../../api/client";
 import {
   INDUSTRIES,
   INTEREST_STATUSES,
-  getInitials,
   getStatusBadgeClass,
 } from "./careerConstants";
+import CompanyLogoBadge from "./CompanyLogoBadge";
 
 const EMPTY_COMPANY = {
   name: "",
@@ -45,6 +45,10 @@ function resizeLogoFile(file, maxSize = 220) {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error("Could not read logo file."));
     reader.onload = () => {
+      if (file.type === "image/svg+xml") {
+        resolve(String(reader.result));
+        return;
+      }
       const img = new Image();
       img.onerror = () => reject(new Error("Invalid image file."));
       img.onload = () => {
@@ -586,16 +590,7 @@ function AdminCompanyAndInterestManager({ companies = [], onParentReload }) {
               {filteredCompanies.map((comp) => (
                 <div className="dash-list-row" key={comp._id}>
                   <div className="ch-admin-comp-row">
-                    <div
-                      className="ch-company-logo sm"
-                      style={{ background: comp.brandColor || "#0d9488" }}
-                    >
-                      {comp.logoUrl ? (
-                        <img src={comp.logoUrl} alt={comp.name} />
-                      ) : (
-                        <span>{getInitials(comp.name)}</span>
-                      )}
-                    </div>
+                    <CompanyLogoBadge company={comp} sizeClass="sm" />
                     <div>
                       <strong>
                         {comp.name} {!comp.isActive && "(Inactive)"}

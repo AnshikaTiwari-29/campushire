@@ -26,9 +26,10 @@ const run = async () => {
         });
         created += 1;
       } else {
-        // Fill directory metadata only where missing/outdated without inventing vacancies
+        // Fill directory metadata or SVG logo where missing without inventing vacancies
         const needsMetaBackfill =
           !existing.slug ||
+          !existing.logoUrl ||
           !existing.careersUrl ||
           !Array.isArray(existing.careerAreas) ||
           existing.careerAreas.length === 0;
@@ -39,6 +40,7 @@ const run = async () => {
             {
               $set: {
                 slug: existing.slug || entry.slug,
+                logoUrl: existing.logoUrl || entry.logoUrl,
                 industry: existing.industry || entry.industry,
                 brandColor: existing.brandColor || entry.brandColor,
                 location: existing.location || entry.location,

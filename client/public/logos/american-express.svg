@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#006fcf"/>
+  <rect x="7" y="7" width="50" height="50" rx="10" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+  <text x="32" y="30" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="11.5" fill="#ffffff">AMEX</text>
+  <text x="32" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="7.5" letter-spacing="0.5" fill="#e0f2fe">EXPRESS</text>
+</svg>

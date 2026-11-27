@@ -1446,4 +1446,7 @@ const COMPANIES_SEED = [
   },
 ];
 
-module.exports = COMPANIES_SEED;
+module.exports = COMPANIES_SEED.map((company) => ({
+  ...company,
+  logoUrl: company.logoUrl || `/logos/${company.slug}.svg`,
+}));

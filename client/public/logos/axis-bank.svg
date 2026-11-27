@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#ffffff"/>
+  <polygon points="32,12 52,44 41,44 32,29 23,44 12,44" fill="#97144d"/>
+  <polygon points="32,29 41,44 32,44" fill="#6d0e37"/>
+  <text x="32" y="55" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="9.5" letter-spacing="1" fill="#97144d">AXIS BANK</text>
+</svg>

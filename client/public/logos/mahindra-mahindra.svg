@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#111827"/>
+  <path d="M14 42V22l18 11 18-11v20" fill="none" stroke="#e31837" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="32" y="54" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="8" letter-spacing="0.6" fill="#f8fafc">MAHINDRA</text>
+</svg>

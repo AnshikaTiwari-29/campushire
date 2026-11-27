@@ -14,7 +14,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import { apiRequest } from "../../api/client";
-import { getInitials, getStatusBadgeClass } from "./careerConstants";
+import { getStatusBadgeClass } from "./careerConstants";
+import CompanyLogoBadge from "./CompanyLogoBadge";
 import RegisterInterestModal from "./RegisterInterestModal";
 
 /**
@@ -157,16 +158,7 @@ function CompanyProfileView({
 
       <div className="dash-panel ch-hero-company-card">
         <div className="ch-hero-company-head">
-          <div
-            className="ch-company-logo lg"
-            style={{ background: company.brandColor || "#0d9488" }}
-          >
-            {company.logoUrl ? (
-              <img src={company.logoUrl} alt={`${company.name} logo`} />
-            ) : (
-              <span>{getInitials(company.name)}</span>
-            )}
-          </div>
+          <CompanyLogoBadge company={company} sizeClass="lg" />
           <div className="ch-hero-company-meta">
             <div className="ch-pill-row">
               <span className="ch-industry-pill">{company.industry}</span>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#ffffff"/>
+  <circle cx="24" cy="32" r="13" fill="none" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M17 26v12M31 26v12M17 30h14M17 34h14" stroke="#64748b" stroke-width="2.5"/>
+  <text x="48" y="35" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="8.5" fill="#ea0016">BOSCH</text>
+</svg>

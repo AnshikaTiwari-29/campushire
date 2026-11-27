@@ -17,6 +17,7 @@
 ## Table of Contents
 
 - [Overview](#overview)
+- [Screenshots Showcase](#screenshots-showcase)
 - [Key Features](#key-features)
 - [MVC Architecture](#mvc-architecture)
   - [High-Level Request Flow](#high-level-request-flow)
@@ -38,6 +39,18 @@
 - **Role-Level Eligibility Engine:** Evaluates each student's degree, academic stream, specialization, passing year, and CGPA individually per job opportunity rather than restricting entire companies to one branch.
 - **Interactive Learning & Preparation Hub:** Includes structured lessons, practice tests, bookmarks, progress tracking, and company-aligned preparation resources.
 - **Dual-Portal RBAC Security:** Separate Student and Placement Cell Admin login portals backed by HTTP-only JWT cookies (`campushire_token`), rate-limited auth routes, and server-verified role checks.
+
+---
+
+## Screenshots Showcase
+
+| Public Landing Page & Live Overview | Multidisciplinary Explore Companies Directory |
+| :---: | :---: |
+| ![Public Landing Page](docs/screenshots/01-landing-page.png) | ![Explore Companies Directory](docs/screenshots/02-explore-companies.png) |
+| **Interview Preparation Learning Hub** | **Student Profile Workspace & Social Links** |
+| ![Interview Preparation Hub](docs/screenshots/03-interview-prep-hub.png) | ![Student Profile Workspace](docs/screenshots/04-student-profile-workspace.png) |
+| **Restricted Admin Portal Sign-In** | **Admin Reports & Placement Analytics** |
+| ![Admin Portal Login](docs/screenshots/05-admin-login-portal.png) | ![Admin Reports and Analytics](docs/screenshots/06-admin-analytics.png) |
 
 ---
 
@@ -162,6 +175,8 @@ CampusHire/
 ├── package.json                          # Root build & production start scripts
 ├── render.yaml                           # Render unified MERN deployment blueprint
 ├── .gitignore
+├── docs/
+│   └── screenshots/                      # HD PNG platform screenshots
 ├── client/                               # View Layer (React 19 + Vite)
 │   ├── public/
 │   │   └── favicon.svg                   # Custom CampusHire monogram favicon
